@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumple, Kimm</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--space:#0a020a;--wine:#8c1c3d;--rose:#e8a9b4;--blush:#f8e1e4;--gold:#e3b98a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:radial-gradient(ellipse 80% 60% at 50% 40%, #3a0a22 0%, var(--space) 70%);
+  background-color:var(--space);color:var(--blush);
+  font-family:"Cormorant Garamond",Georgia,serif;text-align:center;overflow:hidden;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;
+}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{
+  position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;
+  padding:calc(1rem + env(safe-area-inset-top,0px)) 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px));
+}
+.script{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400}
+h1{margin:0;line-height:1}
+h1 .a{display:block;font-size:clamp(1.9rem,7.5vw,2.8rem);color:var(--rose)}
+h1 .b{display:block;font-size:clamp(4.8rem,25vw,8.5rem);margin-top:-.08em;
+  background:linear-gradient(180deg,#fff 10%,var(--rose) 60%,var(--wine) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(232,169,180,.45))}
+.pups{width:min(86vw,360px);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.heart{transform-origin:210px 84px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.card{
+  min-height:4.6rem;width:min(86vw,360px);padding:.9rem 1.2rem;margin-top:.3rem;display:flex;align-items:center;justify-content:center;
+  background:rgba(248,225,228,.07);border:1px solid rgba(248,225,228,.28);border-radius:22px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.4),inset 0 0 30px rgba(232,169,180,.08);
+}
+#phrase{margin:0;font-size:clamp(1.4rem,5.5vw,1.8rem);font-style:italic;line-height:1.25;transition:opacity .25s,transform .25s}
+#phrase.out{opacity:0;transform:translateY(8px) scale(.97)}
+.dots{display:flex;gap:7px;margin-top:.7rem}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(248,225,228,.2);transition:background .3s,box-shadow .3s,transform .3s}
+.dots i.on{background:var(--rose);box-shadow:0 0 10px var(--rose);transform:scale(1.15)}
+.dots.done i{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.spark{position:fixed;z-index:5;pointer-events:none;color:var(--rose);animation:burst 1.1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(180deg) scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pups,.heart{animation:none}.spark{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <h1 class="script"><span class="a">Feliz cumple,</span><span class="b">Kimm</span></h1>
+
+  <svg class="pups" viewBox="0 0 420 220" role="img" aria-label="Dos perritos astronautas con un corazón">
+    <defs>
+      <symbol id="pup" viewBox="0 0 120 120">
+        <ellipse cx="22" cy="48" rx="17" ry="30" transform="rotate(18 22 48)" fill="var(--ear)"/>
+        <ellipse cx="98" cy="48" rx="17" ry="30" transform="rotate(-18 98 48)" fill="var(--ear)"/>
+        <circle cx="60" cy="58" r="42" fill="var(--fur)"/>
+        <ellipse cx="60" cy="74" rx="24" ry="19" fill="#fff1e0"/>
+        <circle cx="44" cy="52" r="6" fill="#2b1018"/><circle cx="76" cy="52" r="6" fill="#2b1018"/>
+        <circle cx="46" cy="50" r="2" fill="#fff"/><circle cx="78" cy="50" r="2" fill="#fff"/>
+        <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#f4a3b0" opacity=".7"/>
+        <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#f4a3b0" opacity=".7"/>
+        <ellipse cx="60" cy="66" rx="8" ry="5.5" fill="#2b1018"/>
+        <path d="M60 71 v6 M60 77 q-8 7 -14 0 M60 77 q8 7 14 0" stroke="#2b1018" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M54 82 q6 14 12 0 z" fill="#e8667c"/>
+      </symbol>
+      <radialGradient id="glass" cx=".35" cy=".3" r=".8">
+        <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#e8a9b4" stop-opacity=".05"/>
+      </radialGradient>
+    </defs>
+    <use href="#pup" x="20" y="40" width="150" height="150" style="--ear:#8a5238;--fur:#e9bd8e"/>
+    <use href="#pup" x="250" y="40" width="150" height="150" style="--ear:#3b2a2a;--fur:#c9a27a"/>
+    <circle cx="95" cy="112" r="72" fill="url(#glass)" stroke="rgba(248,225,228,.6)" stroke-width="3"/>
+    <circle cx="325" cy="112" r="72" fill="url(#glass)" stroke="rgba(248,225,228,.6)" stroke-width="3"/>
+    <path d="M50 80 q14 -28 46 -32" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M280 80 q14 -28 46 -32" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M30 188 h130 M260 188 h130" stroke="#e8a9b4" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+    <path class="heart" d="M210 112 C188 90 182 68 197 60 C206 55 210 62 210 66 C210 62 214 55 223 60 C238 68 232 90 210 112 Z" fill="#e8a9b4"/>
+  </svg>
+
+  <div class="card"><p id="phrase" role="status" aria-live="polite">Toca para empezar ✨</p></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</main>
+
+<script>
+(function(){
+  var phrases=[
+    "Gracias por ser mi amiga 🐶",
+    "Eres de otra galaxia 🪐",
+    "Tu risa ilumina todo ✨",
+    "Mereces todo lo bonito",
+    "Que se cumplan tus sueños 🌙",
+    "Hoy te toca pastel doble 🎂",
+    "Eres de las buenas personas",
+    "Feliz vuelta al sol ☀️",
+    "Que este año sea increíble 🚀",
+    "Te quiero mucho, amiga 💗"
+  ];
+  var i=0,ph=document.getElementById("phrase"),dotsEl=document.getElementById("dots"),dots=[];
+  for(var k=0;k<phrases.length;k++){var d=document.createElement("i");dotsEl.appendChild(d);dots.push(d);}
+
+  function say(){
+    ph.classList.add("out");
+    var n=i%phrases.length; i++;
+    setTimeout(function(){
+      ph.textContent=phrases[n];ph.classList.remove("out");
+      if(n===0){dots.forEach(function(d){d.classList.remove("on")});dotsEl.classList.remove("done");}
+      dots[n].classList.add("on");
+      if(n===phrases.length-1){dotsEl.classList.add("done");finale();}
+    },180);
+  }
+  function sparks(x,y,count,far){
+    var set=["✦","♥","✧","🐾","⭐"];
+    for(var k=0;k<count;k++){
+      var s=document.createElement("div");s.className="spark";
+      s.textContent=set[Math.floor(Math.random()*set.length)];
+      var a=Math.random()*6.28,d=40+Math.random()*far;
+      s.style.left=x+"px";s.style.top=y+"px";
+      s.style.fontSize=(.9+Math.random()*1.1)+"rem";
+      s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+      document.body.appendChild(s);
+      (function(el){setTimeout(function(){el.remove()},1200)})(s);
+    }
+  }
+  function finale(){sparks(innerWidth/2,innerHeight/2,40,Math.min(innerWidth,innerHeight)*.6);}
+  document.body.addEventListener("click",function(e){pulse=1;say();sparks(e.clientX,e.clientY,9,90);});
+  document.body.tabIndex=0;
+  document.body.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();say();sparks(innerWidth/2,innerHeight/2,9,90);}
+  });
+
+  /* galaxy */
+  var c=document.getElementById("sky"),x=c.getContext("2d"),W,H,layers=[],gal=[],shoot=null,mx=0,my=0,tx=0,ty=0,rot=0,pulse=0;
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){
+    var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+    layers=[];
+    [[.6,.2,.0004,6],[1,.5,.0002,9],[1.7,.9,.0001,14]].forEach(function(L,li){
+      var arr=[],n=Math.round(W*H/(li===0?1500:li===1?3500:9000));
+      for(var k=0;k<n;k++)arr.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*L[0]+.2,p:Math.random()*6.28,s:Math.random()*1.5+.4,
+        c:Math.random()<.22?"232,169,180":(Math.random()<.15?"227,185,138":"255,255,255")});
+      layers.push({a:arr,par:L[3]});
+    });
+    gal=[];var R=Math.min(W*.95,H*.8);
+    for(var j=0;j<5600;j++){
+      var arm=j%3,u=Math.pow(Math.random(),.7),rr=u*R*.95;
+      var ang=arm*1.571+rr*.013+(Math.random()-.5)*(.75-u*.5);
+      var col=u<.12?"255,226,190":(u<.45?"232,169,180":(u<.75?"190,70,110":"120,60,170"));
+      gal.push({r:rr,a:ang,s:Math.random()*2.2+.5,c:col,o:.4+Math.random()*.6});
+    }
+  }
+  addEventListener("pointermove",function(e){tx=e.clientX/W-.5;ty=e.clientY/H-.5;});
+  function draw(t){
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;pulse*=.95;rot+=.004+pulse*.03;
+    x.clearRect(0,0,W,H);
+    var cx=W*.5+mx*-24,cy=H*.42+my*-24,R=Math.min(W*.95,H*.8);
+    var g=x.createRadialGradient(cx,cy,0,cx,cy,R*.7);
+    g.addColorStop(0,"rgba(255,236,210,"+Math.min(1,.9+pulse*.1)+")");g.addColorStop(.12,"rgba(255,170,170,.5)");g.addColorStop(.4,"rgba(190,60,110,.22)");g.addColorStop(1,"rgba(120,30,70,0)");
+    x.fillStyle=g;x.fillRect(0,0,W,H);[[.2,.3,.5,"140,30,70"],[.8,.65,.55,"70,30,130"],[.7,.18,.35,"232,120,150"],[.3,.82,.4,"110,40,120"]].forEach(function(b,bi){var bx=W*b[0]+Math.sin(t/6000+bi)*30+mx*-40,by=H*b[1]+Math.cos(t/7000+bi)*20+my*-40,br=Math.max(W,H)*b[2]*.7,ng=x.createRadialGradient(bx,by,0,bx,by,br);ng.addColorStop(0,"rgba("+b[3]+",.3)");ng.addColorStop(1,"rgba("+b[3]+",0)");x.fillStyle=ng;x.fillRect(0,0,W,H);});if(pulse>.02){x.strokeStyle="rgba(248,225,228,"+pulse*.6+")";x.lineWidth=2;x.beginPath();x.ellipse(cx,cy,R*.9*(1-pulse),R*.45*(1-pulse),-.45,0,6.28);x.stroke();}
+    layers.forEach(function(L){
+      for(var k=0;k<L.a.length;k++){
+        var s=L.a[k],al=still?.8:.3+.7*Math.abs(Math.sin(t/1000*s.s+s.p));
+        x.fillStyle="rgba("+s.c+","+al+")";x.beginPath();x.arc(s.x+mx*L.par*-3,s.y+my*L.par*-3,s.r,0,6.28);x.fill();
+      }
+    });
+    x.globalCompositeOperation="lighter";
+    var tilt=-.45,ct=Math.cos(tilt),st=Math.sin(tilt),sp=still?0:rot*3;
+    for(var j=0;j<gal.length;j++){
+      var p=gal[j],a=p.a+sp*.35/(1+p.r/60);
+      var ex=Math.cos(a)*p.r,ey=Math.sin(a)*p.r*.5;
+      x.fillStyle="rgba("+p.c+","+p.o+")";
+      x.fillRect(cx+ex*ct-ey*st,cy+ex*st+ey*ct,p.s,p.s);
+    }
+    x.globalCompositeOperation="source-over";
+    if(!still){
+      if(!shoot&&Math.random()<.006)shoot={x:Math.random()*W*.7,y:Math.random()*H*.35,l:0};
+      if(shoot){
+        shoot.l+=10;var gx=shoot.x+shoot.l,gy=shoot.y+shoot.l*.5;
+        var sg=x.createLinearGradient(gx,gy,gx-80,gy-40);
+        sg.addColorStop(0,"rgba(255,255,255,.95)");sg.addColorStop(1,"rgba(255,255,255,0)");
+        x.strokeStyle=sg;x.lineWidth=2;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx-80,gy-40);x.stroke();
+        if(shoot.l>W)shoot=null;
+      }
+      requestAnimationFrame(draw);
+    }
+  }
+  addEventListener("resize",function(){size();if(still)draw(0);});
+  size();requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
